@@ -1,5 +1,5 @@
 /** Address typed in Samsung URL Launcher. The TV appends sssp_config.xml, then signagelocal.wgt. */
-export const TIZEN_LOCAL_URL = "http://wekoda.lat/tizen/local/";
+export const TIZEN_LOCAL_URL = "https://www.wekoda.lat/tizen/local/";
 
 export const tizenLocalMenuSteps = [
   "Home → URL Launcher. Escribí la dirección.",
