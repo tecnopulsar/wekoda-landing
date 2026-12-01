@@ -17,6 +17,7 @@ import {
   DIGITAL_SIGNAGE_PATH,
   digitalSignageImages,
 } from '@/lib/digital-signage';
+import { TizenLocalInstall } from '@/components/ui-public/TizenLocalInstall';
 import { SITE_NAME, absoluteUrl } from '@/lib/seo';
 
 const title = 'WeKoda Digital Signage — CMS de cartelería en tu red';
@@ -252,6 +253,8 @@ export default function DigitalSignagePage() {
           </div>
         </div>
       </section>
+
+      <TizenLocalInstall className='border-y border-border/60 bg-white px-4 py-12 sm:px-6 md:py-16' />
 
       <section className='bg-slate-950 px-4 py-12 text-center text-slate-50 sm:px-6 md:py-16'>
         <div className='mx-auto max-w-2xl'>

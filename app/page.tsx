@@ -7,6 +7,7 @@ import { ContactForm } from '@/components/ui-public/ContactForm';
 import { FounderApplyButton } from '@/components/ui-public/FounderApplyButton';
 import { ScrollToContactOnHash } from '@/components/ui-public/ScrollToContactOnHash';
 import { HeroSignageVisual } from '@/components/ui-public/HeroSignageVisual';
+import { TizenLocalInstall } from '@/components/ui-public/TizenLocalInstall';
 import { founderHomeFaq, heroPreviewCards } from '@/lib/platform-content';
 import {
   BRAND_ALTERNATE_NAMES,
@@ -412,6 +413,10 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <TizenLocalInstall
+        className={`${sectionSnap} border-y border-border/60 bg-white`}
+      />
 
       <section id='preguntas' className={`${sectionSnap} bg-white`}>
         <div className='mx-auto w-full max-w-4xl'>
