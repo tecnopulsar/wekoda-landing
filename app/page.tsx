@@ -7,10 +7,7 @@ import { ContactForm } from '@/components/ui-public/ContactForm';
 import { FounderApplyButton } from '@/components/ui-public/FounderApplyButton';
 import { ScrollToContactOnHash } from '@/components/ui-public/ScrollToContactOnHash';
 import { HeroSignageVisual } from '@/components/ui-public/HeroSignageVisual';
-import { AndroidLocalInstall } from '@/components/ui-public/AndroidLocalInstall';
 import { LocalAppBanner } from '@/components/ui-public/LocalAppBanner';
-import { TizenLocalInstall } from '@/components/ui-public/TizenLocalInstall';
-import { getDownloadCounts } from '@/lib/download-counts';
 import { founderHomeFaq, heroPreviewCards } from '@/lib/platform-content';
 import {
   BRAND_ALTERNATE_NAMES,
@@ -130,8 +127,7 @@ const dayBeats = [
   },
 ];
 
-export default async function LandingPage() {
-  const downloads = await getDownloadCounts();
+export default function LandingPage() {
   return (
     <div className='h-full min-h-0 flex-1 snap-y snap-proximity overflow-y-scroll scroll-smooth scroll-pt-16'>
       <ScrollToContactOnHash />
@@ -418,16 +414,6 @@ export default async function LandingPage() {
           </div>
         </div>
       </section>
-
-      <TizenLocalInstall
-        className={`${sectionSnap} border-y border-border/60 bg-white`}
-        downloads={downloads?.tizen ?? null}
-      />
-
-      <AndroidLocalInstall
-        className={`${sectionSnap} border-y border-border/60 bg-slate-50`}
-        downloads={downloads?.android ?? null}
-      />
 
       <section id='preguntas' className={`${sectionSnap} bg-white`}>
         <div className='mx-auto w-full max-w-4xl'>

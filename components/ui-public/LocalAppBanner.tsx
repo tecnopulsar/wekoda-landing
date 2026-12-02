@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type Props = {
   className?: string;
 };
@@ -20,22 +22,22 @@ export function LocalAppBanner({ className }: Props) {
             para dispositivos Android y TV Samsung profesional.
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <a
-              href="#android"
+            <Link
+              href="/demo#android"
               className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-white/90"
               data-action="open-android-local"
               data-entity="android-local"
             >
               Descargar para Android
-            </a>
-            <a
-              href="#tizen"
+            </Link>
+            <Link
+              href="/demo#tizen"
               className="rounded-full border border-white/70 px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               data-action="open-tizen-local"
               data-entity="tizen-local"
             >
               Instalar en Samsung
-            </a>
+            </Link>
           </div>
         </div>
       </div>

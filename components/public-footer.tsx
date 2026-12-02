@@ -144,6 +144,16 @@ export async function PublicFooter() {
               </li>
               <li>
                 <Link
+                  href='/demo'
+                  className='text-zinc-400 transition-colors hover:text-white'
+                  data-action='nav-local-demo-footer'
+                  data-entity='local-demo'
+                >
+                  Demo local
+                </Link>
+              </li>
+              <li>
+                <Link
                   href='/terminos'
                   className='text-zinc-400 transition-colors hover:text-white'
                   data-action='nav-terms-footer'

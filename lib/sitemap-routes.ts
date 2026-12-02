@@ -27,6 +27,12 @@ export function getStaticSitemapEntries(lastModified: Date): SitemapEntry[] {
       priority: 0.7
     },
     {
+      url: `${siteUrl}/demo`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.6
+    },
+    {
       url: `${siteUrl}/privacidad`,
       lastModified,
       changeFrequency: "yearly",
