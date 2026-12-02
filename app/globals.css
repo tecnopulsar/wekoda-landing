@@ -162,6 +162,21 @@
   animation: showcase-panel-in 0.35s ease-out;
 }
 
+@keyframes local-app-banner-sway {
+  0%,
+  100% {
+    transform: rotate(-1.35deg);
+  }
+  50% {
+    transform: rotate(1.35deg);
+  }
+}
+
+.local-app-banner {
+  transform-origin: top center;
+  animation: local-app-banner-sway 5.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .showcase-panel,
   .hero-wire::after,
@@ -171,7 +186,8 @@
   .hero-bar,
   .hero-log,
   .hero-glow,
-  .hero-screen-slide {
+  .hero-screen-slide,
+  .local-app-banner {
     animation: none;
     transition: none;
   }

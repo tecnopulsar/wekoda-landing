@@ -35,11 +35,7 @@ export function TizenLocalInstall({ className }: Props) {
         <p className="mt-3 max-w-3xl text-base text-muted-foreground">
           Aplica a televisores Samsung profesionales con Tizen 6.0 o posterior:
           instalan la aplicación con App Launcher. Escribí esta dirección en
-          URL Launcher. El televisor pide{" "}
-          <span className="font-mono text-foreground">sssp_config.xml</span> y
-          después{" "}
-          <span className="font-mono text-foreground">signagelocal.wgt</span>.
-          Cuando termine, abrila desde el menú de inicio del Home.
+          URL Launcher.
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
           <code className="min-w-0 flex-1 truncate rounded-xl border border-border/70 bg-slate-50 px-4 py-3 font-mono text-sm text-foreground">

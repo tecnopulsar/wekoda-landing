@@ -8,6 +8,7 @@ import { FounderApplyButton } from '@/components/ui-public/FounderApplyButton';
 import { ScrollToContactOnHash } from '@/components/ui-public/ScrollToContactOnHash';
 import { HeroSignageVisual } from '@/components/ui-public/HeroSignageVisual';
 import { AndroidLocalInstall } from '@/components/ui-public/AndroidLocalInstall';
+import { LocalAppBanner } from '@/components/ui-public/LocalAppBanner';
 import { TizenLocalInstall } from '@/components/ui-public/TizenLocalInstall';
 import { founderHomeFaq, heroPreviewCards } from '@/lib/platform-content';
 import {
@@ -141,6 +142,7 @@ export default function LandingPage() {
           aria-hidden
         />
         <div className='relative mx-auto w-full max-w-7xl'>
+          <LocalAppBanner className='mb-8' />
           <div className='grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10'>
             <div className='text-left'>
               <p className='inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary'>
