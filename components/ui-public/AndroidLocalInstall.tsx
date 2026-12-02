@@ -11,6 +11,7 @@ import {
   androidLocalGuide,
   androidLocalRequirements
 } from "@/lib/android-local";
+import { countClick } from "@/lib/count-click";
 import { formatDownloads } from "@/lib/download-counts";
 
 type Props = {
@@ -22,6 +23,7 @@ export function AndroidLocalInstall({ className, downloads = null }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function copyUrl() {
+    countClick("android-copy");
     try {
       await navigator.clipboard.writeText(ANDROID_LOCAL_URL);
       setCopied(true);
@@ -74,6 +76,7 @@ export function AndroidLocalInstall({ className, downloads = null }: Props) {
           <Button asChild className="h-11 shrink-0 rounded-full">
             <a
               href={ANDROID_LOCAL_APK}
+              onClick={() => countClick("android-download")}
               data-action="download-android-local-apk"
               data-entity="android-local"
             >

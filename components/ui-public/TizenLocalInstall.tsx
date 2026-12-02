@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCheck, ChevronDown, Copy, Tv } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { countClick } from "@/lib/count-click";
 import { formatDownloads } from "@/lib/download-counts";
 import { TIZEN_LOCAL_URL, tizenLocalMenuSteps } from "@/lib/tizen-local";
 
@@ -15,6 +16,7 @@ export function TizenLocalInstall({ className, downloads = null }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function copyUrl() {
+    countClick("tizen-copy");
     try {
       await navigator.clipboard.writeText(TIZEN_LOCAL_URL);
       setCopied(true);
