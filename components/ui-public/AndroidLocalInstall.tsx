@@ -3,7 +3,14 @@
 import { useState } from "react";
 import { CheckCheck, Copy, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ANDROID_LOCAL_APK, ANDROID_LOCAL_URL, androidLocalMenuSteps } from "@/lib/android-local";
+import { requestContactWithInterest } from "@/lib/constants";
+import {
+  ANDROID_LOCAL_APK,
+  ANDROID_LOCAL_URL,
+  ANDROID_PLAY_TESTER_INTEREST,
+  androidLocalGuide,
+  androidLocalRequirements
+} from "@/lib/android-local";
 
 type Props = {
   className?: string;
@@ -33,11 +40,10 @@ export function AndroidLocalInstall({ className }: Props) {
           Instalar Wekoda Local en Android
         </h2>
         <p className="mt-3 max-w-3xl text-base text-muted-foreground">
-          Aplica a televisores Android y a teléfonos. Abrí esta dirección y
-          descargá{" "}
-          <span className="font-mono text-foreground">wekoda-local.apk</span>.
-          El paquete va firmado y con el código ofuscado. Al abrirlo, la
-          pantalla muestra el PIN para emparejarlo con la app de control.
+          Descargá{" "}
+          <span className="font-mono text-foreground">wekoda-local.apk</span> y
+          pasalo al teléfono o al televisor desde la PC con{" "}
+          <span className="font-mono text-foreground">adb</span>.
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
           <code className="min-w-0 flex-1 truncate rounded-xl border border-border/70 bg-slate-50 px-4 py-3 font-mono text-sm text-foreground">
@@ -68,17 +74,73 @@ export function AndroidLocalInstall({ className }: Props) {
             </a>
           </Button>
         </div>
-        <ol className="mt-6 grid gap-3 sm:grid-cols-2">
-          {androidLocalMenuSteps.map((step, index) => (
+
+        <h3 className="mt-8 text-lg font-semibold text-foreground">Qué necesitás</h3>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {androidLocalRequirements.map((item) => (
             <li
-              key={step}
+              key={item}
               className="rounded-2xl border border-border/70 bg-card px-4 py-3 text-sm text-foreground"
             >
-              <span className="mr-2 font-mono text-primary">0{index + 1}</span>
-              {step}
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Platform-Tools se descarga en{" "}
+          <a
+            className="font-medium text-primary underline-offset-4 hover:underline"
+            href="https://developer.android.com/tools/releases/platform-tools"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            developer.android.com/tools/releases/platform-tools
+          </a>
+          . Después de descomprimirlo,{" "}
+          <span className="font-mono text-foreground">adb</span> tiene que
+          estar en el PATH.
+        </p>
+
+        <h3 className="mt-8 text-lg font-semibold text-foreground">
+          Instalar desde Descargas
+        </h3>
+        <ol className="mt-3 grid gap-3">
+          {androidLocalGuide.map((step, index) => (
+            <li
+              key={step.title}
+              className="rounded-2xl border border-border/70 bg-card px-4 py-3 text-sm text-foreground"
+            >
+              <p>
+                <span className="mr-2 font-mono text-primary">0{index + 1}</span>
+                <span className="font-semibold">{step.title}</span>
+              </p>
+              <p className="mt-1 text-muted-foreground">{step.body}</p>
             </li>
           ))}
         </ol>
+        <pre className="mt-3 overflow-x-auto rounded-2xl border border-border/70 bg-slate-950 px-4 py-3 font-mono text-sm text-slate-50">
+          <code>{`adb devices
+adb install -r wekoda-local.apk
+adb -s SERIAL install -r wekoda-local.apk`}</code>
+        </pre>
+
+        <div className="mt-8 rounded-2xl border border-border/70 bg-card px-4 py-4 sm:px-5">
+          <h3 className="text-lg font-semibold text-foreground">Play Store</h3>
+          <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+            Más adelante Wekoda Local va a publicarse en Google Play. Si querés
+            colaborar como tester, inscribite y te avisamos cuando se abra la
+            prueba.
+          </p>
+          <Button
+            type="button"
+            className="mt-4 h-11 rounded-full"
+            onClick={() => requestContactWithInterest(ANDROID_PLAY_TESTER_INTEREST)}
+            data-action="join-android-play-tester"
+            data-entity="android-local"
+          >
+            Inscribirme como tester
+          </Button>
+        </div>
       </div>
     </section>
   );

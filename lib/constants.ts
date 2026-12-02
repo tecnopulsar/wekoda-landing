@@ -81,6 +81,10 @@ export const SHOW_APP_LOGIN = true;
 export const FOUNDER_PROGRAM_INTEREST =
   'Programa Fundadores · sitio fundador';
 
+/** Interés del formulario para testers de Wekoda Local en Play Store. */
+export const ANDROID_PLAY_TESTER_INTEREST =
+  'Tester para app en el Play Store';
+
 /** Evento que preselecciona el interés en el formulario de contacto. */
 export const SELECT_INTEREST_EVENT = 'wekoda:select-interest';
 

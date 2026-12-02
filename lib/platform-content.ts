@@ -19,7 +19,10 @@ import {
   ToggleLeft,
   Zap,
 } from 'lucide-react';
-import { FOUNDER_PROGRAM_INTEREST } from '@/lib/constants';
+import {
+  ANDROID_PLAY_TESTER_INTEREST,
+  FOUNDER_PROGRAM_INTEREST,
+} from '@/lib/constants';
 
 const signagePanelImage = '/images/platform/apps/digital-signage.png';
 
@@ -534,6 +537,7 @@ export const faqItems: FaqItem[] = [
 /** Opciones del campo de interés en el formulario de contacto. */
 export const contactInterests = [
   FOUNDER_PROGRAM_INTEREST,
+  ANDROID_PLAY_TESTER_INTEREST,
   'Cartelería / CMS',
   'Cloud Signage · plan Free (2 TVs)',
   'Cloud Signage · plan 10 TVs (USD 100/mes)',
