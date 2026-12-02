@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCheck, Copy, Smartphone } from "lucide-react";
+import { CheckCheck, ChevronDown, Copy, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { requestContactWithInterest } from "@/lib/constants";
 import {
@@ -11,12 +11,14 @@ import {
   androidLocalGuide,
   androidLocalRequirements
 } from "@/lib/android-local";
+import { formatDownloads } from "@/lib/download-counts";
 
 type Props = {
   className?: string;
+  downloads?: number | null;
 };
 
-export function AndroidLocalInstall({ className }: Props) {
+export function AndroidLocalInstall({ className, downloads = null }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function copyUrl() {
@@ -45,6 +47,11 @@ export function AndroidLocalInstall({ className }: Props) {
           pasalo al teléfono o al televisor desde la PC con{" "}
           <span className="font-mono text-foreground">adb</span>.
         </p>
+        {typeof downloads === "number" ? (
+          <p className="mt-3 text-sm font-semibold text-foreground">
+            {formatDownloads(downloads)}
+          </p>
+        ) : null}
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
           <code className="min-w-0 flex-1 truncate rounded-xl border border-border/70 bg-slate-50 px-4 py-3 font-mono text-sm text-foreground">
             {ANDROID_LOCAL_URL}
@@ -75,54 +82,71 @@ export function AndroidLocalInstall({ className }: Props) {
           </Button>
         </div>
 
-        <h3 className="mt-8 text-lg font-semibold text-foreground">Qué necesitás</h3>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-          {androidLocalRequirements.map((item) => (
-            <li
-              key={item}
-              className="rounded-2xl border border-border/70 bg-card px-4 py-3 text-sm text-foreground"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Platform-Tools se descarga en{" "}
-          <a
-            className="font-medium text-primary underline-offset-4 hover:underline"
-            href="https://developer.android.com/tools/releases/platform-tools"
-            rel="noopener noreferrer"
-            target="_blank"
+        <details className="group mt-6 rounded-2xl border border-border/70 bg-card">
+          <summary
+            className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-sm font-semibold text-foreground"
+            data-action="toggle-android-local-guide"
+            data-entity="android-local"
           >
-            developer.android.com/tools/releases/platform-tools
-          </a>
-          . Después de descomprimirlo,{" "}
-          <span className="font-mono text-foreground">adb</span> tiene que
-          estar en el PATH.
-        </p>
+            Guía de instalación
+            <ChevronDown
+              className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          <div className="border-t border-border/70 p-4">
+            <h3 className="text-lg font-semibold text-foreground">Qué necesitás</h3>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {androidLocalRequirements.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-2xl border border-border/70 bg-background px-4 py-3 text-sm text-foreground"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Platform-Tools se descarga en{" "}
+              <a
+                className="font-medium text-primary underline-offset-4 hover:underline"
+                href="https://developer.android.com/tools/releases/platform-tools"
+                rel="noopener noreferrer"
+                target="_blank"
+                data-action="open-android-platform-tools"
+                data-entity="android-local"
+              >
+                developer.android.com/tools/releases/platform-tools
+              </a>
+              . Después de descomprimirlo,{" "}
+              <span className="font-mono text-foreground">adb</span> tiene que
+              estar en el PATH.
+            </p>
 
-        <h3 className="mt-8 text-lg font-semibold text-foreground">
-          Instalar desde Descargas
-        </h3>
-        <ol className="mt-3 grid gap-3">
-          {androidLocalGuide.map((step, index) => (
-            <li
-              key={step.title}
-              className="rounded-2xl border border-border/70 bg-card px-4 py-3 text-sm text-foreground"
-            >
-              <p>
-                <span className="mr-2 font-mono text-primary">0{index + 1}</span>
-                <span className="font-semibold">{step.title}</span>
-              </p>
-              <p className="mt-1 text-muted-foreground">{step.body}</p>
-            </li>
-          ))}
-        </ol>
-        <pre className="mt-3 overflow-x-auto rounded-2xl border border-border/70 bg-slate-950 px-4 py-3 font-mono text-sm text-slate-50">
-          <code>{`adb devices
+            <h3 className="mt-8 text-lg font-semibold text-foreground">
+              Instalar desde Descargas
+            </h3>
+            <ol className="mt-3 grid gap-3">
+              {androidLocalGuide.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="rounded-2xl border border-border/70 bg-background px-4 py-3 text-sm text-foreground"
+                >
+                  <p>
+                    <span className="mr-2 font-mono text-primary">0{index + 1}</span>
+                    <span className="font-semibold">{step.title}</span>
+                  </p>
+                  <p className="mt-1 text-muted-foreground">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+            <pre className="mt-3 overflow-x-auto rounded-2xl border border-border/70 bg-slate-950 px-4 py-3 font-mono text-sm text-slate-50">
+              <code>{`adb devices
 adb install -r wekoda-local.apk
 adb -s SERIAL install -r wekoda-local.apk`}</code>
-        </pre>
+            </pre>
+          </div>
+        </details>
 
         <div className="mt-8 rounded-2xl border border-border/70 bg-card px-4 py-4 sm:px-5">
           <h3 className="text-lg font-semibold text-foreground">Play Store</h3>

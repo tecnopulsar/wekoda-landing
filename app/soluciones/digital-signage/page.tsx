@@ -19,6 +19,7 @@ import {
 } from '@/lib/digital-signage';
 import { AndroidLocalInstall } from '@/components/ui-public/AndroidLocalInstall';
 import { TizenLocalInstall } from '@/components/ui-public/TizenLocalInstall';
+import { getDownloadCounts } from '@/lib/download-counts';
 import { SITE_NAME, absoluteUrl } from '@/lib/seo';
 
 const title = 'WeKoda Digital Signage — CMS de cartelería en tu red';
@@ -111,7 +112,8 @@ const productSchema = {
   operatingSystem: 'Raspberry Pi OS Lite, Samsung Tizen, Web',
 };
 
-export default function DigitalSignagePage() {
+export default async function DigitalSignagePage() {
+  const downloads = await getDownloadCounts();
   return (
     <div className='flex w-full flex-1 flex-col'>
       <script
@@ -255,9 +257,15 @@ export default function DigitalSignagePage() {
         </div>
       </section>
 
-      <TizenLocalInstall className='border-y border-border/60 bg-white px-4 py-12 sm:px-6 md:py-16' />
+      <TizenLocalInstall
+        className='border-y border-border/60 bg-white px-4 py-12 sm:px-6 md:py-16'
+        downloads={downloads?.tizen ?? null}
+      />
 
-      <AndroidLocalInstall className='border-y border-border/60 bg-slate-50 px-4 py-12 sm:px-6 md:py-16' />
+      <AndroidLocalInstall
+        className='border-y border-border/60 bg-slate-50 px-4 py-12 sm:px-6 md:py-16'
+        downloads={downloads?.android ?? null}
+      />
 
       <section className='bg-slate-950 px-4 py-12 text-center text-slate-50 sm:px-6 md:py-16'>
         <div className='mx-auto max-w-2xl'>
