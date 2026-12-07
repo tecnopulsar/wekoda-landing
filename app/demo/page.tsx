@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import { AndroidLocalInstall } from '@/components/ui-public/AndroidLocalInstall';
 import { LocalAppBanner } from '@/components/ui-public/LocalAppBanner';
 import { TizenLocalInstall } from '@/components/ui-public/TizenLocalInstall';
-import { getDownloadCounts } from '@/lib/download-counts';
 import { absoluteUrl } from '@/lib/seo';
 
 const PATH = '/demo';
 const title = 'Wekoda Local en la LAN';
 const description =
-  'Wekoda Local funciona solo en la red del lugar. No instala backend, no usa internet y no se conecta a la nube. Android y Samsung profesional.';
+  'La pantalla de Wekoda Local se instala con la licencia del lugar. Samsung y Android, próximamente. Sin archivo público.';
 
 export const metadata: Metadata = {
   title,
@@ -22,9 +21,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function LocalDemoPage() {
-  const downloads = await getDownloadCounts();
-
+export default function LocalDemoPage() {
   return (
     <div className='flex w-full flex-1 flex-col'>
       <header className='bg-slate-50 px-4 pb-4 pt-12 sm:px-6 md:pt-16'>
@@ -37,7 +34,7 @@ export default async function LocalDemoPage() {
           </h1>
           <p className='mt-4 max-w-3xl text-base text-muted-foreground md:text-lg'>
             No instala un backend. No necesita internet ni una conexión a la
-            nube. Elegí el equipo y seguí la guía.
+            nube. La pantalla llega con la licencia del lugar.
           </p>
         </div>
         <LocalAppBanner className='mt-8' />
@@ -45,11 +42,9 @@ export default async function LocalDemoPage() {
 
       <TizenLocalInstall
         className='border-y border-border/60 bg-white px-4 py-12 sm:px-6 md:py-16'
-        downloads={downloads?.tizen ?? null}
       />
       <AndroidLocalInstall
         className='border-y border-border/60 bg-slate-50 px-4 py-12 sm:px-6 md:py-16'
-        downloads={downloads?.android ?? null}
       />
     </div>
   );

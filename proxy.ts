@@ -1,24 +1,23 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-function isTizenManifest(pathname: string): boolean {
+function isRetiredPlayerPackage(pathname: string): boolean {
   const path = pathname.toLowerCase();
   return (
     path === "/tizen/local" ||
     path === "/tizen/local/" ||
     path === "/tizen/localsssp_config.xml" ||
-    (path.startsWith("/tizen/local/") &&
-      path.endsWith("/sssp_config.xml") &&
-      path !== "/tizen/local/sssp_config.xml")
+    path.startsWith("/tizen/local/")
   );
 }
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (isTizenManifest(pathname)) {
+  if (isRetiredPlayerPackage(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = "/tizen/local/sssp_config.xml";
-    return NextResponse.rewrite(url);
+    url.pathname = "/demo";
+    url.search = "";
+    return NextResponse.redirect(url, 302);
   }
   if (pathname.length > 1 && pathname.endsWith("/")) {
     const url = new URL(request.url);
@@ -32,6 +31,7 @@ export const config = {
   matcher: [
     "/tizen/local",
     "/tizen/local/",
+    "/tizen/local/:path*",
     "/tizen/localsssp_config.xml",
     "/((?!_next/static|_next/image|.*\\..*).*)",
   ],

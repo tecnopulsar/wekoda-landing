@@ -47,44 +47,22 @@ const nextConfig = {
         source: "/domotica-iot",
         destination: "/#domotica-iot",
         permanent: true
+      },
+      {
+        source: "/tizen/local",
+        destination: "/demo",
+        permanent: false
+      },
+      {
+        source: "/tizen/local/:path*",
+        destination: "/demo",
+        permanent: false
+      },
+      {
+        source: "/tizen/localsssp_config.xml",
+        destination: "/demo",
+        permanent: false
       }
-    ];
-  },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: "/tizen/local",
-          destination: "/tizen/local/sssp_config.xml"
-        },
-        {
-          source: "/tizen/local/",
-          destination: "/tizen/local/sssp_config.xml"
-        },
-        {
-          source: "/tizen/localsssp_config.xml",
-          destination: "/tizen/local/sssp_config.xml"
-        }
-      ]
-    };
-  },
-  async headers() {
-    const xml = [
-      { key: "Content-Type", value: "application/xml; charset=utf-8" },
-      { key: "Cache-Control", value: "no-store" },
-      { key: "Access-Control-Allow-Origin", value: "*" }
-    ];
-    const wgt = [
-      { key: "Content-Type", value: "application/widget" },
-      { key: "Cache-Control", value: "no-store" },
-      { key: "Access-Control-Allow-Origin", value: "*" }
-    ];
-    return [
-      { source: "/tizen/local/sssp_config.xml", headers: xml },
-      { source: "/tizen/local", headers: xml },
-      { source: "/tizen/local/", headers: xml },
-      { source: "/tizen/localsssp_config.xml", headers: xml },
-      { source: "/tizen/local/signagelocal.wgt", headers: wgt }
     ];
   }
 };

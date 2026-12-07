@@ -93,7 +93,7 @@ export function TwoPaths() {
                 data-action="open-local-guides"
                 data-entity="local"
               >
-                Guías de Android y Samsung
+                Instalación en la pantalla
               </Link>
             </p>
           </div>
