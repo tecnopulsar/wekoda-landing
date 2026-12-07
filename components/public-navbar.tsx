@@ -28,11 +28,11 @@ export async function PublicNavbar() {
             className='hidden text-base font-medium text-muted-foreground hover:text-primary md:inline-flex'
           >
             <Link
-              href='/soluciones/digital-signage'
-              data-action='nav-cms-signage'
-              data-entity='digital-signage'
+              href='/#celular'
+              data-action='nav-phone'
+              data-entity='local'
             >
-              CMS Signage
+              Con el celular
             </Link>
           </Button>
           <Button
@@ -41,11 +41,11 @@ export async function PublicNavbar() {
             className='hidden text-base font-medium text-muted-foreground hover:text-primary md:inline-flex'
           >
             <Link
-              href='/#fundadores'
-              data-action='nav-founder-program'
+              href='/#plataforma'
+              data-action='nav-platform'
               data-entity='founder-program'
             >
-              Fundadores
+              Plataforma
             </Link>
           </Button>
           {SHOW_APP_LOGIN ? (

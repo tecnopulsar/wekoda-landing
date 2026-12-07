@@ -1,11 +1,7 @@
-import { ANDROID_PLAY_TESTER_INTEREST } from "@/lib/constants";
-
 /** Download page for the local Android player. HTTP, same host as the Tizen URL Launcher. */
 export const ANDROID_LOCAL_URL = "http://cms.wekoda.lat/android/local/";
 
 export const ANDROID_LOCAL_APK = "http://cms.wekoda.lat/android/local/wekoda-local.apk";
-
-export { ANDROID_PLAY_TESTER_INTEREST };
 
 export const androidLocalRequirements = [
   "Una PC con adb. Alcanza Android SDK Platform-Tools. Android Studio lo trae incluido; el IDE completo no hace falta.",

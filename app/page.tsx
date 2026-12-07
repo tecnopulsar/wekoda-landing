@@ -6,8 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ContactForm } from '@/components/ui-public/ContactForm';
 import { FounderApplyButton } from '@/components/ui-public/FounderApplyButton';
 import { ScrollToContactOnHash } from '@/components/ui-public/ScrollToContactOnHash';
-import { HeroSignageVisual } from '@/components/ui-public/HeroSignageVisual';
-import { LocalAppBanner } from '@/components/ui-public/LocalAppBanner';
+import { TwoPaths } from '@/components/ui-public/TwoPaths';
 import { founderHomeFaq, heroPreviewCards } from '@/lib/platform-content';
 import {
   BRAND_ALTERNATE_NAMES,
@@ -20,7 +19,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'WeKoda — Sitios fundadores de cartelería digital',
+  title: 'WeKoda — Con el celular o a escala de negocio',
   description: `${SITE_DESCRIPTION_SHORT} ${BRAND_DISAMBIGUATION}`,
   keywords: SITE_KEYWORDS,
   alternates: { canonical: '/' },
@@ -28,12 +27,12 @@ export const metadata: Metadata = {
     type: 'website',
     url: getSiteUrl(),
     siteName: BRAND_NAME,
-    title: 'WeKoda — Programa de sitios fundadores',
+    title: 'WeKoda — Con el celular o a escala de negocio',
     description: SITE_DESCRIPTION_SHORT,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WeKoda — Programa de sitios fundadores',
+    title: 'WeKoda — Con el celular o a escala de negocio',
     description: SITE_DESCRIPTION_SHORT,
     images: [absoluteUrl('/opengraph-image')],
   },
@@ -66,8 +65,8 @@ const softwareSchema = {
   description: SITE_DESCRIPTION_SHORT,
   inLanguage: 'es-AR',
   featureList: [
-    'Programa de sitios fundadores',
-    'Cartelería digital con campañas y calendario',
+    'Cartelería con el celular, en tres pasos, por Play Store',
+    'Plataforma a escala: campañas, sedes y evidencia',
     'Aprobación antes de salir al aire',
     'Evidencia de reproducción',
   ],
@@ -139,60 +138,7 @@ export default function LandingPage() {
           className='pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,hsl(var(--secondary)/0.08),transparent_50%)]'
           aria-hidden
         />
-        <div className='relative mx-auto w-full max-w-7xl'>
-          <LocalAppBanner className='mb-8' />
-          <div className='grid items-center gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10'>
-            <div className='text-left'>
-              <p className='inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary'>
-                <span className='relative flex size-1.5'>
-                  <span className='hero-ping absolute inline-flex size-full rounded-full bg-primary/70' />
-                  <span className='relative inline-flex size-1.5 rounded-full bg-primary' />
-                </span>
-                Programa de sitios fundadores
-              </p>
-              <h1 className='mt-4 text-balance text-4xl font-extrabold tracking-tight text-foreground md:text-5xl lg:text-6xl'>
-                La misma campaña, en las sucursales correctas.{' '}
-                <span className='bg-gradient-to-r from-primary via-primary to-secondary bg-clip-text text-transparent'>
-                  Y la prueba de que se vio.
-                </span>
-              </h1>
-              <p className='mt-4 max-w-2xl text-base text-muted-foreground md:text-lg'>
-                WeKoda abre una cohorte chica de sitios fundadores. Operás la
-                cartelería de verdad y ayudás a darle forma a la plataforma.
-                Acompañamos pocos sitios a la vez.
-              </p>
-              <div className='mt-6 flex flex-wrap gap-3 md:mt-7'>
-                <FounderApplyButton />
-                <Button
-                  asChild
-                  variant='outline'
-                  size='lg'
-                  className='border-primary/20 text-primary hover:bg-primary/10'
-                >
-                  <Link
-                    href='#fundadores'
-                    data-action='see-founder-program'
-                    data-entity='founder-program'
-                  >
-                    Ver el acuerdo
-                  </Link>
-                </Button>
-              </div>
-              <p className='mt-5 text-xs uppercase tracking-[0.2em] text-muted-foreground/70'>
-                Cliente semilla, no participación societaria · cartelería primero
-              </p>
-            </div>
-            <HeroSignageVisual />
-          </div>
-        </div>
-      </section>
-
-      <section className={`${sectionSnapCompact} border-y bg-muted/20`}>
-        <div className='mx-auto flex w-full max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm font-medium text-muted-foreground'>
-          <p>✔ Campaña con fecha de inicio y fin</p>
-          <p>✔ Nada sale al aire sin aprobación</p>
-          <p>✔ Evidencia de lo que se reprodujo</p>
-        </div>
+        <TwoPaths />
       </section>
 
       <section
@@ -202,7 +148,7 @@ export default function LandingPage() {
         <div className='mx-auto w-full max-w-7xl'>
           <div className='max-w-3xl'>
             <p className='text-sm font-semibold uppercase tracking-widest text-secondary'>
-              El acuerdo
+              Plataforma · el acuerdo
             </p>
             <h2 className='mt-3 text-2xl font-bold tracking-tight text-foreground md:text-3xl lg:text-4xl'>
               Buscamos sitios, no espectadores.

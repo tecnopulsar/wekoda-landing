@@ -3,11 +3,9 @@
 import { useState } from "react";
 import { CheckCheck, ChevronDown, Copy, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { requestContactWithInterest } from "@/lib/constants";
 import {
   ANDROID_LOCAL_APK,
   ANDROID_LOCAL_URL,
-  ANDROID_PLAY_TESTER_INTEREST,
   androidLocalGuide,
   androidLocalRequirements
 } from "@/lib/android-local";
@@ -44,7 +42,7 @@ export function AndroidLocalInstall({ className, downloads = null }: Props) {
           Instalar Wekoda Local en Android
         </h2>
         <p className="mt-3 max-w-3xl text-base text-muted-foreground">
-          Descargá{" "}
+          El player y la app de control se hablan en la LAN. Descargá{" "}
           <span className="font-mono text-foreground">wekoda-local.apk</span> y
           pasalo al teléfono o al televisor desde la PC con{" "}
           <span className="font-mono text-foreground">adb</span>.
@@ -154,19 +152,18 @@ adb -s SERIAL install -r wekoda-local.apk`}</code>
         <div className="mt-8 rounded-2xl border border-border/70 bg-card px-4 py-4 sm:px-5">
           <h3 className="text-lg font-semibold text-foreground">Play Store</h3>
           <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-            Más adelante Wekoda Local va a publicarse en Google Play. Si querés
-            colaborar como tester, inscribite y te avisamos cuando se abra la
-            prueba.
+            El mismo email sirve para el player y para la app de control. La
+            prueba sigue siendo solo en la LAN: Play Store entrega las apps, no
+            las conecta a la nube.
           </p>
-          <Button
-            type="button"
-            className="mt-4 h-11 rounded-full"
-            onClick={() => requestContactWithInterest(ANDROID_PLAY_TESTER_INTEREST)}
+          <a
+            href="#play-tester"
+            className="mt-4 inline-flex h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90"
             data-action="join-android-play-tester"
             data-entity="android-local"
           >
-            Inscribirme como tester
-          </Button>
+            Dejar mi email
+          </a>
         </div>
       </div>
     </section>

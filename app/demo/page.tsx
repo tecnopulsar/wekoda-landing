@@ -6,9 +6,9 @@ import { getDownloadCounts } from '@/lib/download-counts';
 import { absoluteUrl } from '@/lib/seo';
 
 const PATH = '/demo';
-const title = 'Demo local de Wekoda Local';
+const title = 'Wekoda Local en la LAN';
 const description =
-  'Descargá e instalá la demo de Wekoda Local en Android y en televisores Samsung profesionales con Tizen 6.0 o posterior.';
+  'Wekoda Local funciona solo en la red del lugar. No instala backend, no usa internet y no se conecta a la nube. Android y Samsung profesional.';
 
 export const metadata: Metadata = {
   title,
@@ -30,14 +30,14 @@ export default async function LocalDemoPage() {
       <header className='bg-slate-50 px-4 pb-4 pt-12 sm:px-6 md:pt-16'>
         <div className='mx-auto w-full max-w-7xl'>
           <p className='text-xs font-semibold uppercase tracking-[0.2em] text-primary'>
-            Wekoda Local
+            Escala simple · con el celular
           </p>
           <h1 className='mt-3 max-w-3xl text-balance text-3xl font-extrabold tracking-tight text-foreground md:text-4xl'>
-            Descargá la demo para Android y Samsung profesional
+            Solo en la red del lugar
           </h1>
           <p className='mt-4 max-w-3xl text-base text-muted-foreground md:text-lg'>
-            La instalación de la demo vive en esta página. Elegí el equipo y
-            seguí la guía.
+            No instala un backend. No necesita internet ni una conexión a la
+            nube. Elegí el equipo y seguí la guía.
           </p>
         </div>
         <LocalAppBanner className='mt-8' />

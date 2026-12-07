@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PlayStoreTesterForm } from "@/components/ui-public/PlayStoreTesterForm";
 
 type Props = {
   className?: string;
@@ -6,38 +7,44 @@ type Props = {
 
 export function LocalAppBanner({ className }: Props) {
   return (
-    <div className={className}>
-      <div className="local-app-banner mx-auto w-full max-w-3xl">
-        <div className="flex justify-between px-8 sm:px-14" aria-hidden>
-          <span className="relative h-8 w-px bg-slate-500/80">
-            <span className="absolute -left-1 top-0 size-2 rounded-full border border-slate-500 bg-slate-200" />
-          </span>
-          <span className="relative h-8 w-px bg-slate-500/80">
-            <span className="absolute -left-1 top-0 size-2 rounded-full border border-slate-500 bg-slate-200" />
-          </span>
+    <div id="local" className={className}>
+      <div className="mx-auto w-full max-w-3xl rounded-2xl border border-border/70 bg-white p-5 shadow-sm sm:p-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          Wekoda Local
+        </p>
+        <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-foreground">
+          Cartelería en la red del lugar. Sin servidor.
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Funciona solo en la LAN. No instala un backend, no necesita internet y no se conecta a la nube. El teléfono y la pantalla se encuentran en esa misma red.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href="/demo#android"
+            className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+            data-action="open-android-local"
+            data-entity="android-local"
+          >
+            Android
+          </Link>
+          <Link
+            href="/demo#tizen"
+            className="rounded-full border border-primary/30 px-4 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+            data-action="open-tizen-local"
+            data-entity="tizen-local"
+          >
+            Samsung
+          </Link>
         </div>
-        <div className="rounded-md bg-gradient-to-br from-primary to-primary/80 px-5 py-4 text-white shadow-[0_16px_30px_-18px_rgba(15,23,42,0.85)] sm:px-6">
-          <p className="text-balance text-center text-base font-semibold leading-snug sm:text-lg">
-            No dejes pasar la oportunidad de descargar la app local de WeKoda
-            para dispositivos Android y TV Samsung profesional.
+        <div className="mt-5 border-t border-border/70 pt-5">
+          <h3 className="text-base font-semibold text-foreground">
+            Bajarlo por Google Play
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Dejá el email de tu cuenta de Google. Te incluimos como tester del player local y de la app de Control local.
           </p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-            <Link
-              href="/demo#android"
-              className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-primary transition-colors hover:bg-white/90"
-              data-action="open-android-local"
-              data-entity="android-local"
-            >
-              Descargar para Android
-            </Link>
-            <Link
-              href="/demo#tizen"
-              className="rounded-full border border-white/70 px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-              data-action="open-tizen-local"
-              data-entity="tizen-local"
-            >
-              Instalar en Samsung
-            </Link>
+          <div className="mt-3">
+            <PlayStoreTesterForm />
           </div>
         </div>
       </div>

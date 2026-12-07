@@ -37,9 +37,9 @@ export function TizenLocalInstall({ className, downloads = null }: Props) {
           Instalar Wekoda Local en el televisor
         </h2>
         <p className="mt-3 max-w-3xl text-base text-muted-foreground">
-          Aplica a televisores Samsung profesionales con Tizen 6.0 o posterior:
-          instalan la aplicación con App Launcher. Escribí esta dirección en
-          URL Launcher.
+          Aplica a televisores Samsung profesionales con Tizen 6.0 o posterior.
+          La pantalla queda en la LAN: no instala backend y no sale a internet.
+          Escribí esta dirección en URL Launcher.
         </p>
         {typeof downloads === "number" ? (
           <p className="mt-3 text-sm font-semibold text-foreground">
