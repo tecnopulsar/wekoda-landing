@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { headers } from 'next/headers';
 import { Button } from '@/components/ui/button';
 import { BrandLogo } from '@/components/brand-logo';
-import { getAppLoginUrl, LOCAL_CONTROL_URL, SHOW_APP_LOGIN } from '@/lib/constants';
+import { getAppLoginUrl, LOCAL_CONTROL_INSTALL_URL, LOCAL_CONTROL_URL, SHOW_APP_LOGIN } from '@/lib/constants';
 
 export async function PublicNavbar() {
   const loginUrl = getAppLoginUrl((await headers()).get('host'));
@@ -59,6 +59,19 @@ export async function PublicNavbar() {
               data-entity='local-control'
             >
               Iniciar Sesión Local
+            </a>
+          </Button>
+          <Button
+            variant='ghost'
+            asChild
+            className='inline-flex text-sm font-medium text-muted-foreground hover:text-primary md:text-base'
+          >
+            <a
+              href={LOCAL_CONTROL_INSTALL_URL}
+              data-action='nav-local-install'
+              data-entity='local-control'
+            >
+              Instalar control
             </a>
           </Button>
           {SHOW_APP_LOGIN ? (
