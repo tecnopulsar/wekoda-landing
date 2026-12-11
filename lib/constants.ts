@@ -77,10 +77,6 @@ export function getAppLoginUrl(host?: string | null): string {
  */
 export const SHOW_APP_LOGIN = true;
 
-/** App de control local publicada como sitio web. */
-export const LOCAL_CONTROL_URL =
-  'http://wekoda-local-control-web-905609278325.s3-website.us-east-2.amazonaws.com/';
-
 /** Interés del formulario para el programa de sitios fundadores. */
 export const FOUNDER_PROGRAM_INTEREST =
   'Programa Fundadores · sitio fundador';
