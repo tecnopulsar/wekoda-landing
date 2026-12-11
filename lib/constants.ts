@@ -81,9 +81,6 @@ export const SHOW_APP_LOGIN = true;
 export const LOCAL_CONTROL_URL =
   'http://wekoda-local-control-web-905609278325.s3-website.us-east-2.amazonaws.com/';
 
-export const LOCAL_CONTROL_INSTALL_URL =
-  'http://wekoda-local-control-web-905609278325.s3-website.us-east-2.amazonaws.com/wekoda-control-local-windows.zip';
-
 /** Interés del formulario para el programa de sitios fundadores. */
 export const FOUNDER_PROGRAM_INTEREST =
   'Programa Fundadores · sitio fundador';
